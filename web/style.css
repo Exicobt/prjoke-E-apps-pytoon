@@ -1,0 +1,861 @@
+/* ======== PENGATURAN DASAR & VARIABEL ======== */
+:root {
+    --bg-page: #0C2D48;       /* Biru Utama */
+    --bg-dark-blue: #04131f;  /* Biru Sangat Gelap */
+    --bg-teal-box: #3C7B7F;   /* Teal Aksen */
+    --text-light: #FFFFFF;    /* Putih */
+    --text-dark: #FFFFFF;     /* Mode Gelap: Teks utama putih */
+    --text-gray: #B0B0B0;     /* Abu-abu */
+    --star-color: #FFD700;    /* Kuning Emas */
+    --font-utama: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-utama);
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======== 1. HALAMAN LOGIN & SIGN UP ======== */
+.auth-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-dark-blue);
+    padding: 2rem;
+}
+
+.auth-box {
+    background-color: var(--bg-teal-box);
+    color: var(--text-light);
+    padding: 2.5rem;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-box h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.auth-box h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-utama);
+    font-size: 1rem;
+    color: #333;
+}
+
+.auth-form .auth-button {
+    background-color: var(--text-light);
+    color: #333;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-utama);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-form .auth-button:hover {
+    background-color: #e0e0e0;
+}
+
+.auth-switch-link {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.auth-switch-link a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ======== 2. NAVBAR & HEADER ======== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-dark-blue);
+    color: var(--text-light);
+    padding: 1rem 2.5rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-gray);
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text-light);
+}
+
+.nav-links a.active {
+    color: var(--text-light);
+    font-weight: 700;
+    border-bottom-color: var(--text-light);
+}
+
+/* GRUP KANAN (Search & Profil) */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem; 
+}
+
+/* Search Bar Biasa (untuk halaman selain Homepage) */
+.search-bar input {
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-utama);
+    width: 250px;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Tombol Search Khusus Homepage (VERSI PANJANG) */
+.search-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #B0B0B0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1.25rem;
+    border-radius: 30px;
+    font-family: var(--font-utama);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    /* Pengaturan agar panjang */
+    width: 350px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--text-light);
+    color: var(--text-light);
+}
+
+/* User Profile (Link) */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 0.4rem 0.4rem 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer; /* Tanda bisa diklik */
+    transition: background 0.2s;
+}
+.user-profile:hover {
+    background-color: #e0e0e0;
+}
+
+.user-profile img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ======== 3. KONTEN UTAMA ======== */
+main {
+    padding: 2rem 2.5rem;
+}
+
+/* ======== 4. HOMEPAGE & HERO ======== */
+.hero-banner {
+    position: relative;
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    color: var(--text-light);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+    background-color: #333;
+    margin-bottom: 2.5rem;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1));
+    z-index: 1;
+}
+
+.hero-banner img.hero-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    min-width: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    line-height: 1;
+}
+
+.hero-content h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+/* Tombol Hero */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-hero {
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-hero.nonton {
+    background-color: var(--text-light);
+    color: #000;
+}
+
+.btn-hero.info {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--text-light);
+    border: 1px solid var(--text-light);
+}
+
+.btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Grid Horizontal (manga Viral) */
+.content-row h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.horizontal-card-list {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.horizontal-card-list::-webkit-scrollbar {
+    height: 8px;
+}
+.horizontal-card-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.small-manga-card {
+    flex-shrink: 0;
+    width: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-dark-blue);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-decoration: none;
+    color: var(--text-light);
+    transition: transform 0.2s;
+}
+
+.small-manga-card:hover {
+    transform: scale(1.02);
+}
+
+.small-manga-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.small-manga-card-content {
+    padding: 1rem;
+}
+
+.small-manga-card-content h3 {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ======== 5. RIWAYAT & FAVORIT ======== */
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.content-container-dark {
+    background-color: var(--bg-dark-blue);
+    color: var(--text-light);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2rem;
+}
+
+.loading-text {
+    color: var(--text-light);
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 2rem;
+}
+
+/* KARTU manga BESAR */
+.manga-card {
+    display: flex;
+    gap: 1rem;
+    background: rgba(255,255,255,0.05);
+    padding: 1rem;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+.manga-card:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.manga-card img {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+    color: var(--text-light);
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-content .rating {
+    font-size: 1.1rem;
+    color: var(--star-color);
+}
+
+.card-content .review-title {
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.card-content .review-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #E0E0E0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* ======== 6. SEARCH MODAL ======== */
+.search-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.search-modal-content {
+    background-color: var(--bg-page);
+    padding: 2.5rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.search-modal-content h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+.search-modal-form {
+    display: flex;
+    gap: 1rem;
+}
+
+.search-modal-form input {
+    flex-grow: 1;
+    border: 2px solid #555;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    background: #1a1a1a;
+    color: white;
+}
+
+.search-modal-form button {
+    background-color: var(--bg-teal-box);
+    color: var(--text-light);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* ======== 7. HALAMAN RATING / REVIEW ======== */
+.rating-page-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.rating-manga-img {
+    width: 300px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+}
+
+.rating-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--text-light);
+}
+
+.rating-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.rating-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 1rem;
+}
+
+.rating-form {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-group label {
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.rating-select {
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 200px;
+    background-color: #222;
+    color: white;
+}
+
+.review-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-family: var(--font-utama);
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    background-color: #222;
+    color: white;
+}
+
+.submit-rating-btn {
+    background-color: var(--bg-teal-box);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 1rem;
+}
+.submit-rating-btn:hover {
+    background-color: #2a5c5f;
+}
+
+/* ======== 8. HALAMAN PROFIL (profile.html) ======== */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    background-color: var(--bg-dark-blue);
+    padding: 3rem;
+    border-radius: 15px;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-img-large {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg-teal-box);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.profile-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.subtitle {
+    color: var(--bg-teal-box);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.about-text {
+    color: #ccc;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+}
+
+.btn-edit-profile {
+    background-color: transparent;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-edit-profile:hover {
+    background-color: var(--text-light);
+    color: var(--bg-dark-blue);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    border-left: 5px solid var(--bg-teal-box);
+    padding-left: 1rem;
+}
+
+/* Tambahkan CSS ini ke file style.css di bagian Profile */
+
+/* Profile Image Container with Upload Button */
+.profile-img-container {
+    position: relative;
+    display: inline-block;
+}
+
+.upload-photo-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(60, 123, 127, 0.9);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: 2px solid white;
+}
+
+.upload-photo-btn:hover {
+    background-color: rgba(60, 123, 127, 1);
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Update existing profile header for better layout */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    background-color: var(--bg-dark-blue);
+    padding: 3rem;
+    border-radius: 15px;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Favorite button styling for rating page */
+.favorite-btn {
+    background-color: transparent;
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.favorite-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.favorite-btn.favorited {
+    background-color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.manga-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Card actions styling */
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.btn-rate {
+    background-color: var(--bg-teal-box);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-rate:hover {
+    background-color: #2a5c5f;
+    transform: translateY(-2px);
+}
+
+.btn-favorite {
+    background: none;
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-favorite:hover {
+    background-color: #e74c3c;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Responsive untuk upload button */
+@media (max-width: 768px) {
+    .upload-photo-btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .profile-img-container {
+        margin-bottom: 1rem;
+    }
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 900px) {
+    .nav-links, .search-bar {
+        display: none;
+    }
+    /* Di mobile, search-btn jangan terlalu lebar */
+    .search-btn {
+        width: auto; 
+    }
+    .search-btn span:first-child {
+        display: none; /* Sembunyikan teks "Cari manga..." */
+    }
+    
+    .data-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Profile Page */
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+    .profile-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Rating Page */
+    .rating-page-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .rating-manga-img {
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+    }
+
+    /* General */
+    .navbar { padding: 1rem; }
+    main { padding: 1.5rem 1rem; }
+    .hero-banner { height: 300px; }
+    .hero-content h1 { font-size: 2rem; }
+    .manga-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

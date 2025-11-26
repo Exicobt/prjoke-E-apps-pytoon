@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - PY-TOON</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">PY-TOON</a>
+        <nav class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="riwayat.html">Riwayat</a>
+            <a href="favorit.html">Favorit</a>
+        </nav>
+        <div class="nav-right">
+            <button class="search-btn" id="open-search-btn">
+                <span>Cari...</span> 🔍
+            </button>
+            <a href="profile.html" class="user-profile active">
+                <span>Irza</span>
+                <img src="img/my_istri.jpg" alt="Foto Profil">
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-header">
+            <div class="profile-img-container">
+                <img src="img/my_istri.jpg" alt="Irza Profile" class="profile-img-large">
+                <label for="profile-picture-upload" class="upload-photo-btn">
+                    📷 Ganti Foto
+                </label>
+                <input type="file" id="profile-picture-upload" accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="profile-info">
+                <h1>Irza</h1>
+                <p class="subtitle">Mahasiswa Vokasi - Teknik Informatika USU</p>
+                <div class="about-text">
+                    <p>Halo! Saya Irza, saya wibu dan saya bangga dan saya juga anak IT banget orangnya dan saya stress sama tugas ini</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-container-dark">
+            <h2 class="section-title">Komik Favorit Saya</h2>
+            <div class="data-grid" id="profile-favorites-grid">
+                <p class="loading-text">Memuat koleksi favorit...</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="search-modal-overlay" id="search-modal" style="display: none;">
+        <div class="search-modal-content">
+            <button class="close-modal-btn" id="close-search-btn">&times;</button>
+            <h3>Cari Komik</h3>
+            <form class="search-modal-form" id="search-form">
+                <input type="text" id="search-input" placeholder="Cari judul komik..." required>
+                <button type="submit">Cari</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

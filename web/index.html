@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage - PY-TOON</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">PY-TOON</a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Beranda</a>
+            <a href="riwayat.html">Riwayat</a>
+            <a href="favorit.html">Favorit</a>
+        </nav>
+        
+       <div class="nav-right">
+             <button class="search-btn" id="open-search-btn">
+                <span>Cari...</span> 🔍
+            </button>
+
+        <div class="user-profile">
+            <a href="profile.html" class="user-profile"></a>
+                <span>Irza</span>
+                <img src="img/my_istri.jpg" alt="Foto Profil">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner" id="hero-banner">
+            <div class="hero-content" id="hero-content">
+                <p>Memuat banner...</p>
+            </div>
+        </section>
+
+        <section class="content-row">
+            <h2>Anime Viral & Trending</h2>
+            <div class="horizontal-card-list" id="homepage-grid">
+                <p class="loading-text" style="color: black;">Memuat anime viral...</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="search-modal-overlay" id="search-modal" style="display: none;">
+        <div class="search-modal-content">
+            <button class="close-modal-btn" id="close-search-btn">&times;</button>
+            <h3>Cari Anime</h3>
+            <form class="search-modal-form" id="search-form">
+                <input type="text" id="search-input" placeholder="Cari judul anime..." required>
+                <button type="submit">Cari</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
